@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeMate – GPA Calculator</title>
+  <meta name="description" content="GradeMate: a multilingual GPA calculator that supports many grading scales.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top bar: logo, name, language menu -->
+  <header class="topbar">
+    <img src="assets/logo.svg" alt="GradeMate logo" class="logo">
+    <h1 class="brand">GradeMate</h1>
+    <div class="top-actions">
+      <select id="langSelect" aria-label="Language"></select>
+      <button type="button" id="themeBtn" class="icon-btn" aria-label="Toggle dark / light mode">☀️</button>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- Progress steps -->
+    <ol class="steps">
+      <li class="step active" data-step="1"><span data-i18n="stepScale">Scale</span></li>
+      <li class="step" data-step="2"><span data-i18n="stepCourses">Courses</span></li>
+      <li class="step" data-step="3"><span data-i18n="stepResult">Result</span></li>
+    </ol>
+
+    <!-- Step 1: choose grading scale -->
+    <section class="panel" id="step1">
+      <h2 data-i18n="chooseScale">Choose your grading scale</h2>
+      <div id="scaleList" class="scale-list"></div>
+    </section>
+
+    <!-- Step 2: enter courses -->
+    <section class="panel" id="step2" hidden>
+      <h2 data-i18n="yourCourses">Your courses</h2>
+      <div class="course-head">
+        <span data-i18n="course">Course</span>
+        <span data-i18n="hours">Hours</span>
+        <span data-i18n="grade">Grade</span>
+        <span></span>
+      </div>
+      <div id="courseList"></div>
+      <button type="button" id="addCourseBtn" class="btn link" data-i18n="addCourse">+ Add course</button>
+
+      <details class="previous">
+        <summary data-i18n="previousTitle">Add previous GPA (optional)</summary>
+        <div class="previous-grid">
+          <label>
+            <span data-i18n="previousGpa">Previous cumulative GPA</span>
+            <input type="number" id="prevGpa" min="0" step="0.01" placeholder="0.00">
+          </label>
+          <label>
+            <span data-i18n="previousHours">Previous credit hours</span>
+            <input type="number" id="prevHours" min="0" step="1" placeholder="0">
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <!-- Step 3: result -->
+    <section class="panel result" id="step3" hidden>
+      <h2 data-i18n="semesterGpa">Semester GPA</h2>
+      <p class="big"><span id="semGpa">0.00</span><small id="scaleMax">/ 4</small></p>
+      <p class="badge" id="rating"></p>
+
+      <div class="cumulative" id="cumBox" hidden>
+        <span data-i18n="cumulativeGpa">Cumulative GPA</span>
+        <strong id="cumGpa">0.00</strong>
+      </div>
+
+      <h3 data-i18n="otherScales">On other scales</h3>
+      <div id="conversions" class="conversions"></div>
+
+      <!-- Target GPA: what do I need next semester? -->
+      <details class="target">
+        <summary data-i18n="targetTitle">Reach a target GPA</summary>
+        <div class="previous-grid">
+          <label>
+            <span data-i18n="targetGpa">Target cumulative GPA</span>
+            <input type="number" id="targetGpa" min="0" step="0.01" placeholder="0.00">
+          </label>
+          <label>
+            <span data-i18n="nextHours">Next semester hours</span>
+            <input type="number" id="nextHours" min="1" step="1" placeholder="15">
+          </label>
+        </div>
+        <p id="targetResult" class="target-result"></p>
+      </details>
+
+      <div class="result-actions">
+        <button type="button" id="copyBtn" class="btn ghost" data-i18n="copy">Copy result</button>
+        <button type="button" id="resetBtn" class="btn ghost danger" data-i18n="reset">Start over</button>
+      </div>
+    </section>
+
+    <!-- Back / Next buttons -->
+    <nav class="nav">
+      <button type="button" id="backBtn" class="btn ghost" data-i18n="back">Back</button>
+      <button type="button" id="nextBtn" class="btn primary" data-i18n="next">Next</button>
+    </nav>
+  </main>
+
+  <!-- Notifications (toasts) appear here -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <footer class="footer">
+    <span data-i18n="footer">Your data stays in your browser.</span>
+  </footer>
+
+  <!-- Order matters: data first, then the app -->
+  <script src="js/scales.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
