@@ -191,6 +191,7 @@ summary { cursor: pointer; color: var(--secondary); font-weight: 600; }
   gap: 12px;
   margin-top: 12px;
 }
+.prev-points { margin: 10px 0 0; color: var(--secondary); font-weight: 600; }
 .previous-grid span { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
 
 /* ===== 10. Step 3: result ===== */

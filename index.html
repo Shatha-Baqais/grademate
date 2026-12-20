@@ -6,6 +6,12 @@
   <title>GradeMate – GPA Calculator</title>
   <meta name="description" content="GradeMate: a multilingual GPA calculator that supports many grading scales.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="theme-color" content="#18122b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GradeMate">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -59,6 +65,7 @@
             <input type="number" id="prevHours" min="0" step="1" placeholder="0">
           </label>
         </div>
+        <p id="prevPoints" class="prev-points"></p>
       </details>
     </section>
 
@@ -72,6 +79,7 @@
         <span data-i18n="cumulativeGpa">Cumulative GPA</span>
         <strong id="cumGpa">0.00</strong>
       </div>
+      <p id="cumHint" class="prev-points" hidden></p>
 
       <h3 data-i18n="otherScales">On other scales</h3>
       <div id="conversions" class="conversions"></div>

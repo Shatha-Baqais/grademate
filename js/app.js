@@ -216,7 +216,18 @@ for (const id of ["prevGpa", "prevHours", "targetGpa", "nextHours"]) {
     state[id] = e.target.value;
     saveState();
     if (id === "targetGpa" || id === "nextHours") renderTarget();
+    if (id === "prevGpa" || id === "prevHours") renderPrevPoints();
   });
+}
+
+// Previous points = previous GPA × previous hours (calculated automatically)
+function renderPrevPoints() {
+  const gpa = Number(state.prevGpa);
+  const hours = Number(state.prevHours);
+  const out = $("prevPoints");
+  if (gpa > 0 && hours > 0) out.textContent = t("previousPoints", { x: (gpa * hours).toFixed(2) });
+  else if (gpa > 0) out.textContent = t("needPrevHours");
+  else out.textContent = "";
 }
 
 // ---------- 8. The math ----------
@@ -261,8 +272,11 @@ function renderResult() {
   $("scaleMax").textContent = ` / ${r.scale.max}`;
   $("rating").textContent = t(ratingKey(r.semester, r.scale));
 
-  $("cumBox").hidden = !r.hasPrevious;
-  $("cumGpa").textContent = r.cumulative.toFixed(2);
+  const wroteGpa = Number(state.prevGpa) > 0;
+  $("cumBox").hidden = !r.hasPrevious && !wroteGpa;
+  $("cumGpa").textContent = r.hasPrevious ? r.cumulative.toFixed(2) : "—";
+  $("cumHint").hidden = r.hasPrevious || !wroteGpa;
+  $("cumHint").textContent = t("needPrevHours");
 
   // Show the main GPA on every other scale
   const main = r.hasPrevious ? r.cumulative : r.semester;
@@ -364,6 +378,7 @@ function renderAll() {
   resetArmed = false;
   renderScales();
   renderCourses();
+  renderPrevPoints();
   if (state.step === 3) renderResult();
   renderSteps();
 }
@@ -372,3 +387,8 @@ for (const id of ["prevGpa", "prevHours", "targetGpa", "nextHours"]) $(id).value
 fillLanguageMenu();
 applyTheme();
 applyLanguage();
+
+// ---------- 12. Installable app (works offline) ----------
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
